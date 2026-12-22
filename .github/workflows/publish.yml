@@ -1,6 +1,7 @@
 name: Add PLAYNEX files
 
 on:
+  push:
   workflow_dispatch:
 
 permissions:
