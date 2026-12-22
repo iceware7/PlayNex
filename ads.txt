@@ -1,0 +1,17 @@
+# ads.txt for PLAYNEX
+#
+# GameMonetize needs this file at the root of a domain that YOU own,
+# for example https://playnex.gg/ads.txt
+#
+# How to fill it:
+# 1. Log in at https://gamemonetize.com
+# 2. Add your domain in the dashboard.
+# 3. The dashboard shows the ads.txt lines for your publisher id.
+# 4. Delete every comment line in this file and paste ONLY the lines
+#    from the dashboard here. Keep one line per partner.
+#
+# A filled line looks like this (this is an example, not a real id):
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# A free subdomain such as myname.freebuff.site is not accepted by
+# GameMonetize. You need a root domain.
