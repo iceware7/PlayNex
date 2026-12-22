@@ -1,0 +1,36 @@
+name: Add PLAYNEX files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  add-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download site files
+        run: curl -fsSL -o /tmp/site.zip "https://playnex-gepk6w-preview.freebuff.site/playnex-site.zip"
+
+      - name: Unpack
+        run: unzip -oq /tmp/site.zip -d .
+
+      - name: Commit files
+        run: |
+          git config user.name "PLAYNEX uploader"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add PLAYNEX site files" || echo "Nothing to commit"
+          git push
+
+      - name: Turn on Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo '{"source":{"branch":"main","path":"/"}}' > /tmp/pages.json
+          gh api -X POST "/repos/${{ github.repository }}/pages" --input /tmp/pages.json || gh api -X PUT "/repos/${{ github.repository }}/pages" --input /tmp/pages.json || echo "Pages already on"
